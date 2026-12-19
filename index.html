@@ -1,0 +1,767 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elevation Entertainment — Your Entertainment. Your Elevation.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F2CA50',
+        'on-primary': '#3C2F00',
+        'primary-container': '#D4AF37',
+        'on-primary-container': '#554300',
+        'secondary': '#DAC58D',
+        'on-secondary': '#3C2F05',
+        'secondary-container': '#544519',
+        'on-secondary-container': '#C8B37D',
+        'tertiary': '#BFCDFF',
+        'on-tertiary': '#082B72',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#16130B',
+        'on-background': '#EAE1D4',
+        'surface': '#16130B',
+        'surface-dim': '#16130B',
+        'surface-bright': '#3D392F',
+        'surface-container-lowest': '#110E07',
+        'surface-container-low': '#1F1B13',
+        'surface-container': '#231F17',
+        'surface-container-high': '#2D2A21',
+        'surface-container-highest': '#38342B',
+        'on-surface': '#EAE1D4',
+        'surface-variant': '#4D4635',
+        'on-surface-variant': '#D0C5AF',
+        'outline': '#99907C',
+        'outline-variant': '#4D4635',
+        'white': '#FFFFFF',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '900' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '900' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'image-zoom': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-zoom': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-zoom': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-white tracking-wider uppercase leading-none">Elevation</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-widest">Entertainment</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-gutter-xl" aria-label="Primary navigation">
+          <a href="#whats-included" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">What&#39;s Included</span>
+          </a>
+          <a href="#sports" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sports</span>
+          </a>
+          <a href="#membership" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Membership</span>
+          </a>
+          <a href="#about" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">About</span>
+          </a>
+          <a href="#faq" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">FAQ</span>
+          </a>
+          <a href="#contact" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="#membership" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary font-headline text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-lg">Become a Member</span>
+          </a>
+
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-lg flex flex-col gap-gutter-md" aria-label="Mobile navigation">
+        <a href="#whats-included" class="mobile-nav-link font-label text-label-lg uppercase text-on-surface hover:text-primary py-gutter-xs">
+          <span data-design-text-token="label-lg">What&#39;s Included</span>
+        </a>
+        <a href="#sports" class="mobile-nav-link font-label text-label-lg uppercase text-on-surface hover:text-primary py-gutter-xs">
+          <span data-design-text-token="label-lg">Sports</span>
+        </a>
+        <a href="#membership" class="mobile-nav-link font-label text-label-lg uppercase text-on-surface hover:text-primary py-gutter-xs">
+          <span data-design-text-token="label-lg">Membership</span>
+        </a>
+        <a href="#about" class="mobile-nav-link font-label text-label-lg uppercase text-on-surface hover:text-primary py-gutter-xs">
+          <span data-design-text-token="label-lg">About</span>
+        </a>
+        <a href="#faq" class="mobile-nav-link font-label text-label-lg uppercase text-on-surface hover:text-primary py-gutter-xs">
+          <span data-design-text-token="label-lg">FAQ</span>
+        </a>
+        <a href="#contact" class="mobile-nav-link font-label text-label-lg uppercase text-on-surface hover:text-primary py-gutter-xs">
+          <span data-design-text-token="label-lg">Contact</span>
+        </a>
+        <a href="#membership" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mobile-nav-link inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-sm bg-primary text-on-primary font-headline text-label-lg uppercase tracking-wider text-center">
+          <span data-design-text-token="label-lg">Become a Member</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section class="relative overflow-hidden bg-surface-container-lowest border-b border-outline-variant">
+        <div class="absolute inset-0">
+          <img src="images/image_1.png" alt="Cinematic projection lighting and floodlit stadium atmosphere" class="w-full h-full object-cover object-center opacity-55">
+          <div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/85 to-surface-container-lowest/45"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-surface-container-lowest/60"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section-sm md:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <p data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-primary">
+              Your Entertainment. Your Elevation.
+            </p>
+            <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-white uppercase text-balance">
+              ENTERTAINMENT WITHOUT LIMITS.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface max-w-prose text-pretty">
+              Movies, television, sports, and unforgettable sporting events. Everything you love about entertainment, all in one place.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="#membership" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-sm bg-primary text-on-primary font-headline text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg">Discover Membership</span>
+              </a>  
+            </div>
+          </div>
+
+         
+      </section>
+
+      <!-- 2. Whats Included -->
+      <section id="whats-included" class="bg-surface py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-white uppercase">WHAT'S INCLUDED</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+            <!-- Television Entertainment -->
+            <article class="group relative rounded-md overflow-hidden bg-surface-container border border-outline-variant flex flex-col">
+              <div class="aspect-video overflow-hidden bg-surface-container-low">
+                <img src="images/Local TV Channels Interface.png" alt="Cinematic movie scene on a rain-slicked street at night" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+              </div>
+              <div class="p-gutter-xl flex flex-col gap-gutter-sm flex-1">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-white uppercase">Television</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Stay connected to the entertainment you love. Local television channels featuring news, weather, sports, and everyday programming.
+                </p>
+              </div>
+            </article>
+
+            <!-- Movies & TV Series -->
+            <article class="group relative rounded-md overflow-hidden bg-surface-container border border-outline-variant flex flex-col">
+              <div class="aspect-video overflow-hidden bg-surface-container-low">
+                <img src="images/image_2.png" alt="Prestige television series architectural set with warm golden lighting" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+              </div>
+              <div class="p-gutter-xl flex flex-col gap-gutter-sm flex-1">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-white uppercase">Movies & SERIES</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Discover entertainment for every mood. From action packed adventures, comedy, drama, thrillers, and family favorites.
+                </p>
+              </div>
+            </article>
+
+            <!-- Sports -->
+            <article class="group relative rounded-md overflow-hidden bg-surface-container border border-outline-variant flex flex-col">
+              <div class="aspect-video overflow-hidden bg-surface-container-low">
+                <img src="images/image_4.png" alt="Night stadium floodlights illuminating athletic competition" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+              </div>
+              <div class="p-gutter-xl flex flex-col gap-gutter-sm flex-1">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-white uppercase">SPORTS</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Enjoy sports entertainment covering major sporting categories, competitions, and athletic events.
+                </p>
+              </div>
+            </article>
+
+            <!-- Special Sporting Events -->
+            <article class="group relative rounded-md overflow-hidden bg-surface-container border border-outline-variant flex flex-col">
+              <div class="aspect-video overflow-hidden bg-surface-container-low">
+                <img src="images/image_5.png" alt="Championship arena spotlights over a packed main event" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+              </div>
+              <div class="p-gutter-xl flex flex-col gap-gutter-sm flex-1">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-white uppercase">SPECIAL SPORTING EVENTS</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Experience special sporting events, major matchups, championship events, and other exciting sports entertainment.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Sports and Special Events -->
+      <section id="sports" class="relative overflow-hidden bg-surface-container-lowest py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-primary">Sports &amp; Special Events</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-white uppercase text-balance">
+              THE ACTION NEVER STOPS.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Sports and special sporting events sit at the heart of the Elevation Entertainment experience. From weekly league matchups to championship showdowns, follow the competitions that keep fans on the edge of their seats.
+            </p>
+
+            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant">
+                <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">sports_football</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-white">Football</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant">
+                <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">sports_basketball</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-white">Basketball</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant">
+                <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">sports_baseball</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-white">Baseball</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant">
+                <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">sports_soccer</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-white">Soccer</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant">
+                <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">sports_mma</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-white">Boxing</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant">
+                <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">sports_kabaddi</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-white">UFC and MMA</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant">
+                <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">fitness_center</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-white">Wrestling</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant">
+                <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">sports_motorsports</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-white">Motorsports</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant">
+                <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">emoji_events</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-white">Championship Competitions</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant">
+                <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">stadium</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-white">Special Sporting Events</span>
+              </span>
+            </div>
+
+            <div class="pt-gutter-sm">
+              <a href="#membership" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-sm bg-primary text-on-primary font-headline text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg">Become a Member</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-md overflow-hidden border border-outline-variant aspect-video bg-surface-container">
+              <img src="images/image_6.png" alt="Stadium sports action under dramatic night floodlights" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-scrim/80 via-transparent to-transparent flex items-end p-gutter-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">stadium</span>
+                  <span data-design-text-token="label-lg" class="font-headline text-label-lg uppercase tracking-wider text-white">Major Matchups &amp; Championship Events</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Membership and Pricing -->
+      <section id="membership" class="bg-surface py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col items-center gap-gutter-xl">
+          <div class="text-center flex flex-col items-center gap-gutter-sm max-w-3xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-primary">Simple Membership</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-white uppercase text-balance">
+              ONE MEMBERSHIP. ENDLESS ENTERTAINMENT.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Everything you love about entertainment for one simple monthly membership.
+            </p>
+          </div>
+
+          <!-- Single Premium Pricing Card -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full max-w-xl bg-surface-container-high border border-primary rounded-md p-gutter-xl md:p-section-sm flex flex-col gap-gutter-xl">
+            <header class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-lg">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-primary">All-Inclusive Access</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-white uppercase">
+                ELEVATION ENTERTAINMENT MEMBERSHIP
+              </h3>
+              <div class="flex items-baseline gap-gutter-sm pt-gutter-sm">
+                <span data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-primary tabular-nums">$45</span>
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-white uppercase">/ MONTH</span>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <p data-design-text-token="label-lg" class="font-headline text-label-lg uppercase tracking-wider text-white">Membership includes:</p>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Television entertainment</span>
+                </li>
+                <li class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Movies, series and shows.</span>
+                </li>
+                <li class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Sports entertainment.</span>
+                </li>
+                <li class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Special sporting events.</span>
+                </li>
+                <li class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Access to a variety of entertainment categories.</span>
+                </li>
+              </ul>
+            </div>
+
+            <footer class="flex flex-col gap-gutter-md pt-gutter-sm">
+              <button id="open-member-modal" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-sm bg-primary text-on-primary font-headline text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg">Become a Member</span>
+              </button>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center">
+                Everything you love about entertainment for one simple monthly membership.
+              </p>
+                <h3 data-design-text-token="headline-md"  ">*Ask about our free trial*</h3>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Why Elevation Entertainment? -->
+      <section id="why-elevation" class="bg-surface-container-lowest py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-primary">Member Benefits</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-white uppercase text-balance">
+              WHY CHOOSE ELEVATION?
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-6 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-2 bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">auto_awesome_mosaic</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-white">Entertainment Variety</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Explore a broad lineup spanning genres, audiences, and live competitions so there is always something worth watching.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-2 bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">movie</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-white">Movies and Television</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Enjoy movies and television series across action, comedy, drama, horror, thrillers, and family entertainment.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-2 bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">emoji_events</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-white">Sports and Special Events</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Stay close to major sporting categories, championship competitions, and unforgettable special sporting events.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-3 bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">payments</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-white">Simple Monthly Membership</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                One straightforward $45 monthly membership with no confusing tiers or add-on packages to sort through.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-3 bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">hub</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-white">One Destination for Entertainment</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Bring together cinema, television series, and live sports under one dedicated membership home.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. How It Works -->
+      <section id="how-it-works" class="bg-surface py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-primary">How It Works</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-white uppercase text-balance">
+              THREE SIMPLE STEPS
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">person_add</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-white uppercase">JOIN</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Become an Elevation Entertainment member.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">explore</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-white uppercase">DISCOVER</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Explore the entertainment included with your membership.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">live_tv</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-white uppercase">ENJOY</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Enjoy movies, television, sports, and special sporting events.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. About Elevation Entertainment -->
+      <section id="about" class="bg-surface-container-lowest py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-5xl mx-auto px-gutter-md md:px-page-margin text-center flex flex-col items-center gap-gutter-lg">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-primary">About Elevation Entertainment</span>
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-white uppercase text-balance">
+            WE BELIEVE ENTERTAINMENT SHOULD BE EXPERIENCED.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Elevation Entertainment is built as a welcoming destination for people who love great movies, engaging television series, live sports, and unforgettable special sporting events. Whether you are settling in for a weekend film or tuning in for a championship matchup, our membership brings the entertainment you care about together in one place.
+          </p>
+        </div>
+      </section>
+
+      <!-- 8. Frequently Asked Questions -->
+      <section id="faq" class="bg-surface py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-4xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-primary">Questions &amp; Answers</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-white uppercase text-balance">
+              FREQUENTLY ASKED QUESTIONS
+            </h2>
+          </div>
+
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-md">
+            <details name="faq-group" open class="group bg-surface-container border border-outline-variant rounded-md transition-colors duration-state-change hover:border-outline open:border-primary">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-white">What is Elevation Entertainment?</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                  Elevation Entertainment is an entertainment membership service offering access to television entertainment, movies, television series, sports, and special sporting events in one place.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group bg-surface-container border border-outline-variant rounded-md transition-colors duration-state-change hover:border-outline open:border-primary">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-white">How much does membership cost?</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                  The Elevation Entertainment Membership is $45 per month. There are no additional pricing tiers—one simple monthly membership covers everything included.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group bg-surface-container border border-outline-variant rounded-md transition-colors duration-state-change hover:border-outline open:border-primary">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-white">What entertainment is included?</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                  Your membership includes television entertainment, movies across genres (action, comedy, drama, horror, thrillers, and family), television series and shows, sports entertainment, and special sporting events.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group bg-surface-container border border-outline-variant rounded-md transition-colors duration-state-change hover:border-outline open:border-primary">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-white">Are sports and special sporting events included?</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                  Yes. Sports entertainment and special sporting events—including football, basketball, baseball, soccer, boxing, UFC and MMA, wrestling, motorsports, and championship competitions—are included with your membership.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group bg-surface-container border border-outline-variant rounded-md transition-colors duration-state-change hover:border-outline open:border-primary">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-white">How do I become a member?</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                  Select Become a Member on this page or call or text us directly at +1 (713) 979-4241 to get started with your $45/month Elevation Entertainment Membership.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group bg-surface-container border border-outline-variant rounded-md transition-colors duration-state-change hover:border-outline open:border-primary">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-white">How does membership work?</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                  It works in three simple steps: Join as an Elevation Entertainment member, discover the entertainment included with your membership, and enjoy movies, television, sports, and special sporting events.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group bg-surface-container border border-outline-variant rounded-md transition-colors duration-state-change hover:border-outline open:border-primary">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-white">How can I contact customer support?</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                  You can reach our team anytime by calling or texting +1 (713) 979-4241.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Contact Information -->
+      <section id="contact" class="bg-surface-container-lowest py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-4xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-xl md:p-section-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-primary">Contact Information</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-white uppercase">
+                READY TO JOIN OR HAVE QUESTIONS?
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Call or text our team directly to learn more or start your Elevation Entertainment Membership.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm shrink-0">
+              <a href="tel:+17139794241" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-sm bg-primary text-on-primary font-headline text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+                <span data-design-text-token="label-lg">+1 (713) 979-4241</span>
+              </a>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant text-center">
+                Call or Text
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="bg-surface-container-lowest py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-white uppercase tracking-wider">Elevation Entertainment</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Your Entertainment. Your Elevation.
+          </p>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-gutter-lg" aria-label="Footer navigation">
+          <a href="#about" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">About</span>
+          </a>
+          <a href="#membership" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Membership</span>
+          </a>
+          <a href="#whats-included" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">What&#39;s Included</span>
+          </a>
+          <a href="#faq" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">FAQ</span>
+          </a>
+          <a href="#contact" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Contact</span>
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Membership Modal -->
+  <div id="member-modal" hidden class="fixed inset-0 z-50 bg-scrim/80 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="member-modal-title">
+    <div class="bg-surface-container-high border border-primary rounded-md max-w-md w-full p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-primary">$45 / Month</span>
+          <h3 id="member-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-white uppercase">
+            Become a Member
+          </h3>
+        </div>
+        <button id="close-member-modal" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close membership dialog" class="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-bright hover:text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        Start your Elevation Entertainment Membership ($45 / month) for access to movies, television series, sports, and special sporting events. Call or text us to get started right away.
+      </p>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="tel:+17139794241" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-sm bg-primary text-on-primary font-headline text-label-lg uppercase tracking-wider hover:bg-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg">Call or Text +1 (713) 979-4241</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        var links = mobileNav.querySelectorAll('.mobile-nav-link');
+        links.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileNav.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var openModalBtn = document.getElementById('open-member-modal');
+      var closeModalBtn = document.getElementById('close-member-modal');
+      var modal = document.getElementById('member-modal');
+      if (openModalBtn && closeModalBtn && modal) {
+        openModalBtn.addEventListener('click', function () {
+          modal.removeAttribute('hidden');
+        });
+        closeModalBtn.addEventListener('click', function () {
+          modal.setAttribute('hidden', '');
+        });
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) {
+            modal.setAttribute('hidden', '');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
